@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>LUNE SECRET · 情趣内衣</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="LUNE SECRET · 情趣内衣品牌，专注精致蕾丝、轻盈面料与私密体验，让亲密时刻更有仪式感。">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft Yahei", sans-serif;
+      background: #060608;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* 顶部导航 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 6, 8, 0.85);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      font-weight: 300;
+      opacity: 0.75;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    /* 主视觉 */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.8;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #f5f5f5);
+      opacity: 0.6;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: #d3d3d3;
+      max-width: 420px;
+      margin-bottom: 22px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      opacity: 0.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-ghost {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor: pointer;
+      background: transparent;
+      color: #f5f5f5;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f6b3c2, #fce1c1);
+      color: #080608;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-image {
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at top, #403040, #050307 60%);
+      min-height: 260px;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 2px;
+    }
+
+    .hero-image-inner {
+      border-radius: 16px;
+      background: radial-gradient(circle at 20% 0, rgba(255,255,255,0.08), transparent 65%),
+                  rgba(5,5,7,0.92);
+      border: 1px solid rgba(255,255,255,0.03);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .hero-image-text {
+      font-size: 0.9rem;
+      color: #f0d9e0;
+      max-width: 320px;
+    }
+
+    .hero-image-note {
+      font-size: 0.75rem;
+      color: #d0c0ce;
+      opacity: 0.8;
+    }
+
+    .hero-pill {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.64);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    /* 主体内容 */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .section-sub {
+      font-size: 0.82rem;
+      color: #bdbdbd;
+    }
+
+    /* 商品网格 */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: radial-gradient(circle at top, rgba(255,255,255,0.06), rgba(10,10,12,0.96));
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-media {
+      position: relative;
+      padding-top: 126%;
+      overflow: hidden;
+    }
+
+    .product-media::after {
+      content: "建议更换为你的商品实拍图";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #d4c4c9;
+      background: radial-gradient(circle at 20% 0, rgba(255,255,255,0.08), rgba(0,0,0,0.9));
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .product-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+    }
+
+    .product-tags {
+      font-size: 0.75rem;
+      color: #c7c7c7;
+    }
+
+    .product-bottom {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .price {
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: #bbbbbb;
+      opacity: 0.85;
+    }
+
+    /* 品牌故事 / 购物须知 */
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 20px;
+    }
+
+    .card {
+      border-radius: 18px;
+      padding: 18px 16px 16px;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.06), rgba(8,8,10,0.96));
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.6);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #d2d2d2;
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #c7c7c7;
+      margin-top: 4px;
+    }
+
+    .card ul li::before {
+      content: "– ";
+      opacity: 0.7;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      opacity: 0.9;
+    }
+
+    /* 联系方式 */
+    .contact {
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: rgba(10,10,12,0.96);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .contact-left {
+      font-size: 0.9rem;
+      color: #d7d7d7;
+    }
+
+    .contact-right {
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    .contact-right p {
+      opacity: 0.9;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      padding: 12px 20px 0;
+      font-size: 0.75rem;
+      color: #8c8c8c;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .two-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 26px;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .contact {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .contact-right {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header>
+    <div class="nav">
+      <div class="logo">
+        LUNE <span>SECRET</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#collection">系列</a>
+        <a href="#story">品牌故事</a>
+        <a href="#guide">购物须知</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主视觉 -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag">INTIMATE LINGERIE · 情趣内衣</div>
+      <h1>为每一次亲密时刻，增加一点秘密和仪式感。</h1>
+      <p class="hero-sub">
+        我们只做贴身、细腻、让人心跳加快的内衣。柔软的面料、精致的蕾丝和恰到好处的留白，
+        让你在灯光下、镜子前都更喜欢自己。
+      </p>
+      <div class="hero-badges">
+        <span class="badge">低调发货 · 无敏感字样</span>
+        <span class="badge">轻薄蕾丝 · 亲肤面料</span>
+        <span class="badge">私密沟通 · 支持定制搭配建议</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">浏览主打系列</a>
+        <a href="#contact" class="btn-ghost">添加客服咨询尺码</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="hero-pill">Moonlight Collection · 月光系列</div>
+      <div class="hero-image-inner">
+        <p class="hero-image-text">
+          你可以把这里换成一张横幅实拍图：比如朦胧灯光、床品与内衣细节的特写。
+          建议风格：氛围感、留白多一点、不过度暴露，更偏「想象空间」。
+        </p>
+        <p class="hero-image-note">
+          图片文件示例：<code>images/hero-banner.jpg</code>（等你有图片时，在这里用 &lt;img&gt; 替换即可）
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 系列展示 -->
+    <section class="section" id="collection">
+      <div class="section-header">
+        <div class="section-title">SIGNATURE COLLECTION · 主打系列</div>
+        <div class="section-sub">你可以在这里放 6–9 件常备款，后续接入购物车 / 小程序。</div>
+      </div>
+
+      <div class="product-grid">
+        <!-- 商品 1 -->
+        <article class="product-card">
+          <div class="product-media">
+            <!-- 将来在这里放你的商品图片 <img src="images/product1.jpg" alt="..." /> -->
+          </div>
+          <div class="product-body">
+            <div class="product-name">月光蕾丝三件套</div>
+            <div class="product-tags">轻薄网纱 · 软支撑 · 可调节肩带</div>
+            <div class="product-bottom">
+              <span class="price">¥ 269</span>
+              <span class="note">适合约会 / 纪念日</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 商品 2 -->
+        <article class="product-card">
+          <div class="product-media"></div>
+          <div class="product-body">
+            <div class="product-name">午夜誓言吊带裙</div>
+            <div class="product-tags">缎面光泽 · 开叉设计 · 含同色系小裤</div>
+            <div class="product-bottom">
+              <span class="price">¥ 299</span>
+              <span class="note">柔软垂感 · 睡前仪式感</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 商品 3 -->
+        <article class="product-card">
+          <div class="product-media"></div>
+          <div class="product-body">
+            <div class="product-name">暗夜心跳套装</div>
+            <div class="product-tags">细带设计 · 局部透视 · 可拆配件</div>
+            <div class="product-bottom">
+              <span class="price">¥ 239</span>
+              <span class="note">氛围感强 · 拍照友好</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 商品 4 -->
+        <article class="product-card">
+          <div class="product-media"></div>
+          <div class="product-body">
+            <div class="product-name">晨光日记蕾丝文胸</div>
+            <div class="product-tags">无钢圈 · 日常也能穿的情趣款</div>
+            <div class="product-bottom">
+              <span class="price">¥ 199</span>
+              <span class="note">适合日常通勤</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 商品 5 -->
+        <article class="product-card">
+          <div class="product-media"></div>
+          <div class="product-body">
+            <div class="product-name">绸夜小心思睡袍套装</div>
+            <div class="product-tags">柔滑缎面 · 轻盈腰带 · 含吊带内搭</div>
+            <div class="product-bottom">
+              <span class="price">¥ 329</span>
+              <span class="note">家中小气氛 / 旅行</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 商品 6 -->
+        <article class="product-card">
+          <div class="product-media"></div>
+          <div class="product-body">
+            <div class="product-name">星尘边界网纱连体</div>
+            <div class="product-tags">线条感强 · 拉长身材比例</div>
+            <div class="product-bottom">
+              <span class="price">¥ 259</span>
+              <span class="note">适合拍照 / 记录</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 品牌故事 & 购物须知 -->
+    <section class="section" id="story">
+      <div class="section-header">
+        <div class="section-title">STORY & GUIDE · 品牌故事与购物须知</div>
+      </div>
+
+      <div class="two-cols">
+        <!-- 品牌故事 -->
+        <div class="card">
+          <div class="card-title">BRAND STORY</div>
+          <h3>我们想做的，是「好看又不尴尬」的情趣内衣。</h3>
+          <p>
+            很多情趣内衣要么太日常，要么太「舞台」。LUNE SECRET 想做的是介于两者之间——
+            穿上那一刻你会觉得自己很好看，但关上灯、走出门，也不会觉得尴尬。
+          </p>
+          <p>
+            我们更在意面料贴不贴肤、肩带好不好调、腰线会不会勒出痕迹，
+            以及：当你对着镜子时，会不会真心觉得「这样也不错」。
+          </p>
+          <div class="pill-list">
+            <span class="pill">小批量生产</span>
+            <span class="pill">优先舒适度和安全感</span>
+            <span class="pill">不追求「一眼就露骨」</span>
+            <span class="pill">适合拿来拍照留念</span>
+          </div>
+        </div>
+
+        <!-- 购物须知 -->
+        <div class="card" id="guide">
+          <div class="card-title">SHOPPING GUIDE</div>
+          <h3>发货方式、隐私保护与尺码建议</h3>
+          <ul>
+            <li>快递面单与外包装不出现「情趣」「内衣」等敏感字样，保证低调。</li>
+            <li>默认使用纸箱或不透袋包装，内里再用防尘袋单独包装内衣套装。</li>
+            <li>如需修改地址、尺码，请尽量在下单后 2 小时内联系客服备注。</li>
+            <li>贴身衣物原则上不支持无理由退换，如有质量问题请第一时间联系。</li>
+            <li>建议下单前提供「胸围 / 下围 / 身高 / 体重」给客服，协助选码。</li>
+          </ul>
+          <p style="margin-top: 8px; font-size:0.82rem; color:#c9c9c9;">
+            * 建议你根据实际情况修改本段文字，也可以加入「平台规则」「售后说明」等信息。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <div class="section-title">CONTACT · 私密客服</div>
+        <div class="section-sub">支持微信 / 小红书 / 私信沟通，仅一对一人工回复。</div>
+      </div>
+
+      <div class="contact">
+        <div class="contact-left">
+          如需看真人上身效果、更多搭配建议、定制礼盒等服务，可以通过以下方式联系我们，
+          我们会在工作时间内尽量快速回复：
+        </div>
+        <div class="contact-right">
+          <p>客服微信：<strong>lune-secret</strong></p>
+          <p>商务合作邮箱：<a href="mailto:hello@example.com">hello@example.com</a></p>
+          <p>服务时间：每日 12:00 – 22:00</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2025 LUNE SECRET 情趣内衣 · 保留所有权利</span>
+    <span>本网站仅展示产品，不含任何违法或露骨内容。</span>
+  </footer>
+</body>
+</html>
